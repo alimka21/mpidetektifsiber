@@ -759,7 +759,7 @@
             formData.append('refleksi', ref);
 
             // API Fetch
-            fetch(scriptURL, { method: 'POST', body: formData })
+            fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
                 .then(response => {
                     // Reset tombol dan lanjut
                     btnSubmit.innerText = originalText;
@@ -769,8 +769,7 @@
                 })
                 .catch(error => {
                     console.error('Error!', error.message);
-                    alert("Koneksi terputus! Namun datamu sudah tercatat di sistem lokal. Lanjut ke apresiasi.");
-                    // Tetap pindah meskipun ada error CORS/jaringan
+                    // Tetap pindah meskipun ada error CORS di browser
                     btnSubmit.innerText = originalText;
                     btnSubmit.disabled = false;
                     btnSubmit.classList.remove('opacity-75', 'cursor-not-allowed');
